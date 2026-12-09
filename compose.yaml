@@ -1,0 +1,52 @@
+services:
+  app:
+    build:
+      context: .
+    ports:
+      - "${COMPOSE_APP_PORT:-8080}:80"
+    environment:
+      APP_NAME: ${COMPOSE_APP_NAME:-Chama Management}
+      APP_ENV: ${COMPOSE_APP_ENV:-local}
+      APP_DEBUG: ${COMPOSE_APP_DEBUG:-true}
+      APP_URL: ${COMPOSE_APP_URL:-http://localhost:8080}
+      SESSION_NAME: ${COMPOSE_SESSION_NAME:-chama_app_session}
+      SESSION_SECURE: ${COMPOSE_SESSION_SECURE:-false}
+      SESSION_SAVE_PATH: /var/www/chama/storage/sessions
+      CSP_ENABLED: ${COMPOSE_CSP_ENABLED:-false}
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: ${COMPOSE_DB_DATABASE:-chama}
+      DB_USERNAME: ${COMPOSE_DB_USERNAME:-chama}
+      DB_PASSWORD: ${COMPOSE_DB_PASSWORD:-chama_local_password}
+      DARAJA_ENABLED: ${DARAJA_ENABLED:-false}
+      DARAJA_ENV: ${DARAJA_ENV:-sandbox}
+      DARAJA_COLLECTION_MODE: ${DARAJA_COLLECTION_MODE:-paybill}
+      DARAJA_CONSUMER_KEY: ${DARAJA_CONSUMER_KEY:-}
+      DARAJA_CONSUMER_SECRET: ${DARAJA_CONSUMER_SECRET:-}
+      DARAJA_SHORTCODE: ${DARAJA_SHORTCODE:-}
+      DARAJA_PASSKEY: ${DARAJA_PASSKEY:-}
+      DARAJA_CALLBACK_BASE_URL: ${DARAJA_CALLBACK_BASE_URL:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - app-storage:/var/www/chama/storage
+
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: ${COMPOSE_DB_DATABASE:-chama}
+      MARIADB_USER: ${COMPOSE_DB_USERNAME:-chama}
+      MARIADB_PASSWORD: ${COMPOSE_DB_PASSWORD:-chama_local_password}
+      MARIADB_ROOT_PASSWORD: ${COMPOSE_DB_ROOT_PASSWORD:-chama_local_root_password}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - db-data:/var/lib/mysql
+
+volumes:
+  app-storage:
+  db-data:
