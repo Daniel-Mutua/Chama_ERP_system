@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+!.env.cloud.example
+!.env.compose.example
+
+storage/*
+!storage/.htaccess
+!storage/**/.gitignore
+
+*.log
+*.bak
