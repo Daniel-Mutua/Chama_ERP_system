@@ -1,0 +1,10 @@
+.git
+.gitignore
+.env
+.env.*
+storage
+owner-console
+DB
+docs
+*.log
+*.bak
