@@ -1,0 +1,45 @@
+{
+    "generated_at": "2026-11-12 19:59:35",
+    "database": "chama",
+    "sql_dump_path": "C:\\xampp\\htdocs\\storage\\backups\\database\\latest-cli.sql",
+    "sql_dump_sha256": "01a841d350ed601b01de2a34fe30dc8e1939b7e71629e905f4073c6ea7543c76",
+    "sql_dump_size_bytes": 289066,
+    "mysqldump_binary": "pdo-fallback",
+    "integrity": {
+        "generated_at": "2026-11-12 19:59:35",
+        "healthy": true,
+        "anomaly_count": 0,
+        "reports": [
+            {
+                "verified_at": "2026-11-12 19:59:35",
+                "chama_id": 1,
+                "opening_balance": 0,
+                "recomputed_closing_balance": -13200,
+                "transaction_count": 7,
+                "anomaly_count": 0,
+                "healthy": true,
+                "anomalies": []
+            },
+            {
+                "verified_at": "2026-11-12 19:59:35",
+                "chama_id": 2,
+                "opening_balance": 90.88,
+                "recomputed_closing_balance": 8348.48,
+                "transaction_count": 17,
+                "anomaly_count": 0,
+                "healthy": true,
+                "anomalies": []
+            },
+            {
+                "verified_at": "2026-11-12 19:59:35",
+                "chama_id": 6,
+                "opening_balance": 0,
+                "recomputed_closing_balance": 0,
+                "transaction_count": 0,
+                "anomaly_count": 0,
+                "healthy": true,
+                "anomalies": []
+            }
+        ]
+    }
+}
