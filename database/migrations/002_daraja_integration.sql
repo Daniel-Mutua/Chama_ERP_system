@@ -1,0 +1,52 @@
+USE chama;
+
+CREATE TABLE IF NOT EXISTS daraja_transactions (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    chama_id BIGINT UNSIGNED NULL,
+    member_id BIGINT UNSIGNED NULL,
+    contribution_id BIGINT UNSIGNED NULL,
+    category VARCHAR(50) NOT NULL DEFAULT 'general',
+    operation VARCHAR(80) NOT NULL,
+    local_reference VARCHAR(120) NOT NULL,
+    merchant_request_id VARCHAR(120) NULL,
+    checkout_request_id VARCHAR(120) NULL,
+    conversation_id VARCHAR(120) NULL,
+    originator_conversation_id VARCHAR(120) NULL,
+    transaction_receipt VARCHAR(120) NULL,
+    phone_number VARCHAR(30) NULL,
+    amount DECIMAL(12,2) NULL,
+    account_reference VARCHAR(120) NULL,
+    transaction_desc VARCHAR(255) NULL,
+    request_payload LONGTEXT NULL,
+    context_payload LONGTEXT NULL,
+    response_payload LONGTEXT NULL,
+    callback_payload LONGTEXT NULL,
+    status VARCHAR(40) NOT NULL DEFAULT 'pending',
+    result_code VARCHAR(50) NULL,
+    result_desc TEXT NULL,
+    completed_at DATETIME NULL,
+    created_by BIGINT UNSIGNED NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_daraja_transactions_local_reference (local_reference),
+    UNIQUE KEY uq_daraja_transactions_checkout_request_id (checkout_request_id),
+    UNIQUE KEY uq_daraja_transactions_transaction_receipt (transaction_receipt),
+    KEY idx_daraja_transactions_chama_created (chama_id, created_at),
+    KEY idx_daraja_transactions_operation_status (operation, status),
+    CONSTRAINT fk_daraja_transactions_chama FOREIGN KEY (chama_id) REFERENCES chamas(id) ON DELETE SET NULL,
+    CONSTRAINT fk_daraja_transactions_member FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE SET NULL,
+    CONSTRAINT fk_daraja_transactions_contribution FOREIGN KEY (contribution_id) REFERENCES contributions(id) ON DELETE SET NULL,
+    CONSTRAINT fk_daraja_transactions_created_by FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS daraja_callback_logs (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    daraja_transaction_id BIGINT UNSIGNED NULL,
+    event_source VARCHAR(80) NOT NULL,
+    event_type VARCHAR(80) NOT NULL,
+    payload LONGTEXT NOT NULL,
+    processed TINYINT(1) NOT NULL DEFAULT 0,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_daraja_callback_logs_type (event_type, created_at),
+    CONSTRAINT fk_daraja_callback_logs_transaction FOREIGN KEY (daraja_transaction_id) REFERENCES daraja_transactions(id) ON DELETE SET NULL
+);
